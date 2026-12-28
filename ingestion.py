@@ -9,11 +9,11 @@ import psycopg2
 from psycopg2 import sql
 import os
 
-DB_HOST = "localhost"
-DB_NAME = "Bicycle_Sales"
-DB_USER = "postgres"
-DB_PASSWORD = "123456"
-DB_PORT = "5432"
+DB_HOST = os.environ.get('PGHOST', 'localhost')
+DB_NAME = os.environ.get('PGDATABASE', 'Bicycle_Sales')
+DB_USER = os.environ.get('PGUSER', 'postgres')
+DB_PASSWORD = os.environ.get('PGPASSWORD', '')
+DB_PORT = os.environ.get('PGPORT', '5432')
 
 def connect_db():
     try:
@@ -87,14 +87,14 @@ def load_csv_to_postgres(file_path, table_name, schema="raw_data"):
 
 # List of files to load
 files = [
-    ("C:\\Users\\pc\\Downloads\\raw_data\\brands.csv", "Brands"),
-    ("C:\\Users\\pc\\Downloads\\raw_data\\categories.csv", "Categories"),
-    ("C:\\Users\\pc\\Downloads\\raw_data\\products.csv", "Products"),
-    ("C:\\Users\\pc\\Downloads\\raw_data\\stores.csv", "Stores"),
-    ("C:\\Users\\pc\\Downloads\\raw_data\\staffs.csv", "Staffs"),
-    ("C:\\Users\\pc\\Downloads\\raw_data\\stocks.csv", "Stocks"),
-    ("C:\\Users\\pc\\Downloads\\raw_data\\customers.csv", "Customers"),
-    ("C:\\Users\\pc\\Downloads\\raw_data\\orders.csv", "Orders")
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "brands.csv"), "Brands"),
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "categories.csv"), "Categories"),
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "products.csv"), "Products"),
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "stores.csv"), "Stores"),
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "staffs.csv"), "Staffs"),
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "stocks.csv"), "Stocks"),
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "customers.csv"), "Customers"),
+    (os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_data", "orders.csv"), "Orders")
 ]
 
 # Load data from CSV files to PostgreSQL
